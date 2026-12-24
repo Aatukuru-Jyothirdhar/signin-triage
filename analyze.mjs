@@ -1,6 +1,7 @@
 import { isIP } from 'node:net'
 
 export function analyze(events, seconds = 300, threshold = 3) {
+  if (!Array.isArray(events)) throw Error('Expected a JSON array of sign-in events')
   if (!Number.isInteger(seconds) || seconds < 1 || !Number.isInteger(threshold) || threshold < 2)
     throw Error('Invalid window or threshold')
   const ordered = events.map(({time, ip, user, result}, i) => {
