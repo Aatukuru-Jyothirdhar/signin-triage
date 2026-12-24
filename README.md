@@ -1,5 +1,7 @@
 # Sign-in Triage
 
+[![Check](https://github.com/Aatukuru-Jyothirdhar/signin-triage/actions/workflows/check.yml/badge.svg)](https://github.com/Aatukuru-Jyothirdhar/signin-triage/actions/workflows/check.yml)
+
 Correlate authentication failures and subsequent logins in an offline SOC investigation. The analyzer orders events and tracks a separate sliding window per source IP.
 
 ## Try it
@@ -9,7 +11,6 @@ Use Node.js 22+ from this directory. No package install required.
 node cli.mjs sample.json
 node --test test.mjs
 node cli.mjs sample.json --gate
-
 ```
 
 The sample is synthetic. The gate exits 1 for high or critical findings. Normal reports exit 0. Input errors exit 2. GitHub Actions runs the tests and verifies the sample triggers the gate.
@@ -32,6 +33,12 @@ The default inclusive window spans 300 seconds. Three failures against one user 
 
 Sorting costs O(n log n). Queue cursors and account counts avoid scanning prior events on each update. The batch stays in memory. Distributed attempts across IPs are outside coverage.
 
-## Résumé bullet
+## Reproduce the investigation
 
-Built a Node.js authentication log analyzer that correlates three sign-in patterns using per-IP sliding windows, with six automated tests and JSON incident reports.
+Compare the six events in [sample.json](sample.json) with the [expected alerts](expected.json). The first alert covers three accounts, but only one has a subsequent successful login. Its `attempts` value of 1 counts failures for that user, so account-level thresholding alone would miss the sequence.
+
+Try a shorter window with the library API. At 15 seconds the first three failures no longer overlap, so the same data yields no alerts.
+
+```sh
+node --input-type=module -e "import { analyze } from './analyze.mjs'; import data from './sample.json' with { type: 'json' }; console.log(analyze(data, 15, 3))"
+```

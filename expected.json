@@ -1,0 +1,29 @@
+[
+  {
+    "time": 1700000020,
+    "ip": "192.0.2.8",
+    "rule": "possible-spray",
+    "severity": "medium",
+    "accounts": [
+      "ada",
+      "kai",
+      "lee"
+    ]
+  },
+  {
+    "time": 1700000030,
+    "ip": "192.0.2.8",
+    "user": "kai",
+    "rule": "success-after-failures",
+    "severity": "high",
+    "attempts": 1
+  },
+  {
+    "time": 1700000050,
+    "ip": "192.0.2.8",
+    "user": "ada",
+    "rule": "repeated-failure",
+    "severity": "medium",
+    "attempts": 3
+  }
+]
